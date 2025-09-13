@@ -25,8 +25,8 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/client_pilot/css/client_pilot.css"
-# app_include_js = "/assets/client_pilot/js/client_pilot.js"
+app_include_css = ["/assets/client_pilot/css/client_pilot.css"]
+app_include_js = ["/assets/client_pilot/js/client_pilot.js"]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/client_pilot/css/client_pilot.css"
@@ -242,3 +242,14 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+after_install = "client_pilot.api.hooks.create_custom_fields"
+after_migrate = "client_pilot.api.hooks.create_custom_fields"
+
+before_uninstall = "client_pilot.api.hooks.remove_custom_fields"
+
+doc_events = {
+	"*": {
+		"before_insert": "client_pilot.api.hooks.validate_quota"	
+	}
+}
